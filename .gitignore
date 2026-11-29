@@ -1,0 +1,3 @@
+runs/*/keys.tsv
+.claude/settings.local.json
+*.tmp

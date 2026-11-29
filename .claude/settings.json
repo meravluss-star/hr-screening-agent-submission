@@ -1,0 +1,56 @@
+{
+  "model": "sonnet",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write(memory/**)",
+      "Edit(memory/**)",
+      "Write(runs/**)",
+      "Edit(runs/**)",
+      "Bash(bash tools/prepare.sh:*)",
+      "Bash(git pull:*)",
+      "Bash(git status:*)",
+      "Bash(git add memory runs)",
+      "Bash(git commit:*)",
+      "Bash(git push)",
+      "Bash(git push origin main)"
+    ],
+    "ask": [
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Edit(CLAUDE.md)",
+      "Write(CLAUDE.md)",
+      "Edit(data/jobs/**)",
+      "Write(data/jobs/**)",
+      "Edit(tools/**)",
+      "Write(tools/**)",
+      "Edit(config.json)",
+      "Write(config.json)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-airtable.sh\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/journal.sh\"" }
+        ]
+      }
+    ]
+  }
+}
