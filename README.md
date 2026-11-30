@@ -10,6 +10,8 @@
 
 **ארכיטקטורה ותרשים זרימת המידע:** [Architecture.md](Architecture.md). קישורים: [ריפו הגשה](https://github.com/meravluss-star/hr-screening-agent-submission), [ריפו עבודה (פרטי)](https://github.com/meravluss-star/hr-screening-agent)
 
+**הסוכנים ב-Claude Console, הגדרות והנחיות:** [console-agents.md](console-agents.md)
+
 ## מצב הפרויקט
 
 | חלק | מצב |
