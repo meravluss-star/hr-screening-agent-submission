@@ -12,6 +12,8 @@
 
 **הסוכנים ב-Claude Console, הגדרות והנחיות:** [console-agents.md](console-agents.md)
 
+**מסמך קונפיגורציה (מודל, מאמץ, כלים, משימה):** [AGENT-CONFIG.md](AGENT-CONFIG.md)
+
 ## מצב הפרויקט
 
 | חלק | מצב |
